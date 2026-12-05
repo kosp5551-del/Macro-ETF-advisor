@@ -1,0 +1,457 @@
+/*
+ * 셸과 공통 디자인 변수.
+ * 분위기: 검은 바탕 · 흰 글자 · 큰 영문 제목 · 글꼴은 Pretendard 하나 · 각진 모서리 · 테두리만 있는 버튼.
+ * 모듈 CSS 는 색과 글꼴, 모서리를 직접 쓰지 말고 아래 변수만 쓴다.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* 바탕과 면 */
+  --bg: #000000;
+  --panel: #0f0f0f;
+  --panel-2: #181818;
+  --line: #262626;
+  --line-strong: #3d3d3d;
+
+  /* 글자 */
+  --text: #f2f2f2;
+  --muted: #8f8f8f;
+
+  /* 강조: 색 대신 흰색과 옅은 흰 면으로 표시한다 */
+  --accent: #ffffff;
+  --accent-bg: rgba(255, 255, 255, 0.08);
+
+  /* 상태색 (데이터 계열 색으로 다시 쓰지 않는다) */
+  --good: #4fd1a1;
+  --warn: #e3b341;
+  --bad: #ff6b6b;
+  --shade: rgba(255, 255, 255, 0.12);
+
+  /* 모양 */
+  --radius: 0px;
+  --radius-sm: 2px;
+
+  /* 글꼴: 제목과 본문 모두 Pretendard. 제목은 굵기와 자간으로만 구분한다. */
+  --font-body:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
+  --font-display: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--text);
+}
+
+/* ── 공통 입력 요소 (모듈 CSS 가 더 구체적으로 덮어쓸 수 있다) ── */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+input,
+select,
+textarea {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b6b6b;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--text);
+}
+
+select option {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums; /* 숫자 자릿수를 세로로 맞춘다 */
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+code {
+  font-family: Consolas, "SF Mono", monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+details summary {
+  cursor: pointer;
+}
+
+/* ── 셸 ─────────────────────────────────────────── */
+
+.shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  padding: 32px 0 24px;
+}
+
+.brand {
+  display: grid;
+  gap: 4px;
+  padding: 0 24px 28px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 24px 13px 22px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.nav-label {
+  font-size: 15px;
+}
+
+.nav-en {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5c5c5c;
+  transition: color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a:hover .nav-en {
+  color: var(--muted);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--text);
+  border-left-color: var(--text);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent);
+}
+
+.nav a[aria-current="page"] .nav-en {
+  color: var(--text);
+}
+
+.nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+.statusbar {
+  margin: auto 0 0;
+  padding: 18px 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.status-row dt {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.status-row dd {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot-good {
+  background: var(--good);
+}
+
+.dot-bad {
+  background: var(--bad);
+}
+
+main {
+  min-width: 0;
+  padding: 56px 56px 72px;
+  background:
+    radial-gradient(1100px 420px at 20% -12%, rgba(255, 255, 255, 0.07), transparent 70%)
+      no-repeat,
+    var(--bg);
+}
+
+.page-head {
+  margin: 0 0 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.page-summary {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+/* 숨겨 둔 탭 화면. 모듈 CSS 가 display 를 정해도 숨김이 이기게 한다. */
+.screen[hidden] {
+  display: none !important;
+}
+
+/* ── 아직 만들지 않은 화면 ───────────────────────── */
+
+.placeholder {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  max-width: 760px;
+}
+
+.note {
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+/* ── 좁은 화면 ───────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0 0;
+  }
+
+  .brand {
+    padding: 0 16px 16px;
+    margin-bottom: 0;
+  }
+
+  .brand-mark {
+    font-size: 21px;
+  }
+
+  .nav {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    justify-content: center;
+    padding: 12px 8px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav a[aria-current="page"] {
+    border-bottom-color: var(--text);
+    background: none;
+  }
+
+  .nav-en {
+    display: none;
+  }
+
+  .statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 10px 16px 12px;
+  }
+
+  .status-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .status-row dd {
+    margin: 0;
+  }
+
+  main {
+    padding: 32px 16px 48px;
+  }
+
+  .page-head {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+  }
+
+  .page-head h1 {
+    font-size: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

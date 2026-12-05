@@ -1,0 +1,43 @@
+{
+ "status": "000",
+ "message": "정상",
+ "page_no": 1,
+ "page_count": 100,
+ "total_count": 3,
+ "total_page": 1,
+ "list": [
+  {
+   "corp_code": "00126380",
+   "corp_name": "삼성전자",
+   "stock_code": "005930",
+   "corp_cls": "Y",
+   "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)                ",
+   "rcept_no": "20261126900999",
+   "flr_nm": "삼성전자",
+   "rcept_dt": "20261126",
+   "rm": "유"
+  },
+  {
+   "corp_code": "00999999",
+   "corp_name": "코넥스예시",
+   "stock_code": "999999",
+   "corp_cls": "N",
+   "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+   "rcept_no": "20261126900998",
+   "flr_nm": "코넥스예시",
+   "rcept_dt": "20261126",
+   "rm": "넥"
+  },
+  {
+   "corp_code": "00164779",
+   "corp_name": "SK하이닉스",
+   "stock_code": "000660",
+   "corp_cls": "Y",
+   "report_nm": "주주총회소집결의",
+   "rcept_no": "20261126900997",
+   "flr_nm": "SK하이닉스",
+   "rcept_dt": "20261126",
+   "rm": "유"
+  }
+ ]
+}

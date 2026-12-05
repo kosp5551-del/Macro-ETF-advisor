@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"  xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/">
+	<channel>
+		<title><![CDATA[연합뉴스 경제 최신기사]]></title>
+		<link>https://www.yna.co.kr/economy/all</link>
+		<atom:link href="https://www.yna.co.kr/rss/economy.xml" rel="self" type="application/rss+xml" />
+		<description><![CDATA[연합뉴스 실시간 경제 최신뉴스입니다]]></description>
+		<language>ko-KR</language>
+		<copyright><![CDATA[저작권자(c) 연합뉴스, 무단 전재-재배포, AI 학습 및 활용 금지]]></copyright>
+		<sy:updatePeriod>hourly</sy:updatePeriod>
+		<sy:updateFrequency>1</sy:updateFrequency>
+		<lastBuildDate>Thu, 26 Nov 2026 15:41:19 +0900</lastBuildDate>
+		<pubDate>Thu, 26 Nov 2026 15:41:19 +0900</pubDate>
+		<item>
+			<title><![CDATA[금융위, 내주 금융권 긴급 점검회의…10조 증안펀드 준비 시동]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126147600002</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126147600002</guid>
+			<pubDate>Thu, 26 Nov 2026 15:41:19 +0900</pubDate>
+			<dc:creator>강수련</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/photo/yna/YH/2026/10/04/PYH2026100405350001300_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[한라IMS "한라글로벌해운 주식 60억원어치 취득"]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126147500008</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126147500008</guid>
+			<pubDate>Thu, 26 Nov 2026 15:40:51 +0900</pubDate>
+			<dc:creator>증권부</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+		</item>
+		<item>
+			<title><![CDATA[한은 '매파 점도표'에 추가 인상 무게…증권가 "속도는 불확실"(종합)]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126126251008</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126126251008</guid>
+			<pubDate>Thu, 26 Nov 2026 15:39:21 +0900</pubDate>
+			<dc:creator>강수지</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/photo/yna/YH/2026/11/26/PYH2026112610340001300_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[수은, 두산 반도체 중국 생산거점 구축에 1천800억원 지원]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126143400002</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126143400002</guid>
+			<pubDate>Thu, 26 Nov 2026 15:38:14 +0900</pubDate>
+			<dc:creator>이도흔</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/etc/inner/KR/2026/11/26/AKR20261126143400002_01_i_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[신한은행, 기보·신보와 청년 창업기업 금융지원]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126142600002</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126142600002</guid>
+			<pubDate>Thu, 26 Nov 2026 15:37:49 +0900</pubDate>
+			<dc:creator>한지훈</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/etc/inner/KR/2026/11/26/AKR20261126142600002_01_i_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[[게시판] KB금융, AI 기술 혁신 사례 공유…'KB테크포럼' 개최]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126144500002</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126144500002</guid>
+			<pubDate>Thu, 26 Nov 2026 15:37:31 +0900</pubDate>
+			<dc:creator>한지훈</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/etc/inner/KR/2026/11/26/AKR20261126144500002_01_i_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[[게시판] 우리은행 임직원 가족봉사단, 복지부 장관상 수상]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126145700002</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126145700002</guid>
+			<pubDate>Thu, 26 Nov 2026 15:37:17 +0900</pubDate>
+			<dc:creator>이도흔</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/etc/inner/KR/2026/11/26/AKR20261126145700002_01_i_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[[외환] 원/달러 환율 0.5원 내린 1,342.7원(15:30 기준가)]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261126143300002</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261126143300002</guid>
+			<pubDate>Thu, 26 Nov 2026 15:37:06 +0900</pubDate>
+			<dc:creator>경제부</dc:creator>
+			<description>테스트용 자리 표시 문장입니다. 언론사 원문 발췌는 공개 저장소에 올리지 않아 지웠습니다.</description>
+			<media:content url="https://img.yna.co.kr/etc/inner/KR/2026/11/26/AKR20261126143300002_01_i_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		
+	</channel>
+</rss>

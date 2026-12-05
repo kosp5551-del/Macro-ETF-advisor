@@ -1,0 +1,236 @@
+{
+ "kind": "AI 교차확인 (사람의 확인이 아님, 기사 원문이 아닌 제목·요약과 비교)",
+ "rubric": "docs/verification/evidence_rubric.md",
+ "raters": {
+  "primary": "Fable",
+  "secondary": "Sonnet"
+ },
+ "human_checked": {
+  "citations": 0,
+  "explanations": 0
+ },
+ "primary": {
+  "counts": {
+   "citations": {
+    "yes": 42
+   },
+   "sentences": {
+    "supported": 17,
+    "not_fact": 12,
+    "partly": 1,
+    "contradicted": 1
+   },
+   "issues": {
+    "모두 확인": 6,
+    "일부 확인": 1,
+    "모순 있음": 1
+   }
+  },
+  "citations": {
+   "1-C1": "yes",
+   "1-C2": "yes",
+   "1-C3": "yes",
+   "2-C1": "yes",
+   "2-C2": "yes",
+   "2-C3": "yes",
+   "2-C4": "yes",
+   "2-C5": "yes",
+   "2-C6": "yes",
+   "2-C7": "yes",
+   "2-C8": "yes",
+   "2-C9": "yes",
+   "3-C1": "yes",
+   "3-C2": "yes",
+   "3-C3": "yes",
+   "3-C4": "yes",
+   "3-C5": "yes",
+   "3-C6": "yes",
+   "4-C1": "yes",
+   "4-C2": "yes",
+   "4-C3": "yes",
+   "4-C4": "yes",
+   "4-C5": "yes",
+   "4-C6": "yes",
+   "5-C1": "yes",
+   "5-C2": "yes",
+   "5-C3": "yes",
+   "5-C4": "yes",
+   "5-C5": "yes",
+   "5-C6": "yes",
+   "5-C7": "yes",
+   "5-C8": "yes",
+   "6-C1": "yes",
+   "6-C2": "yes",
+   "6-C3": "yes",
+   "6-C4": "yes",
+   "6-C5": "yes",
+   "7-C1": "yes",
+   "7-C2": "yes",
+   "8-C1": "yes",
+   "8-C2": "yes",
+   "8-C3": "yes"
+  },
+  "sentences": {
+   "1-S1": "supported",
+   "1-S2": "supported",
+   "1-S3": "not_fact",
+   "1-S4": "not_fact",
+   "1-S5": "not_fact",
+   "2-S1": "supported",
+   "2-S2": "not_fact",
+   "2-S3": "partly",
+   "2-S4": "not_fact",
+   "3-S1": "supported",
+   "3-S2": "supported",
+   "3-S3": "not_fact",
+   "4-S1": "supported",
+   "4-S2": "supported",
+   "4-S3": "supported",
+   "4-S4": "not_fact",
+   "4-S5": "not_fact",
+   "5-S1": "supported",
+   "5-S2": "contradicted",
+   "5-S3": "supported",
+   "5-S4": "not_fact",
+   "6-S1": "supported",
+   "6-S2": "supported",
+   "6-S3": "not_fact",
+   "6-S4": "supported",
+   "7-S1": "supported",
+   "7-S2": "not_fact",
+   "7-S3": "supported",
+   "8-S1": "supported",
+   "8-S2": "supported",
+   "8-S3": "not_fact"
+  },
+  "issues": {
+   "1": "모두 확인",
+   "2": "일부 확인",
+   "3": "모두 확인",
+   "4": "모두 확인",
+   "5": "모순 있음",
+   "6": "모두 확인",
+   "7": "모두 확인",
+   "8": "모두 확인"
+  }
+ },
+ "secondary": {
+  "counts": {
+   "citations": {
+    "yes": 40,
+    "no": 1,
+    "unclear": 1
+   },
+   "sentences": {
+    "supported": 18,
+    "not_fact": 12,
+    "contradicted": 1
+   },
+   "issues": {
+    "모두 확인": 7,
+    "모순 있음": 1
+   }
+  },
+  "citations": {
+   "1-C1": "yes",
+   "1-C2": "yes",
+   "1-C3": "yes",
+   "2-C1": "yes",
+   "2-C2": "yes",
+   "2-C3": "yes",
+   "2-C4": "yes",
+   "2-C5": "yes",
+   "2-C6": "yes",
+   "2-C7": "yes",
+   "2-C8": "yes",
+   "2-C9": "yes",
+   "3-C1": "yes",
+   "3-C2": "yes",
+   "3-C3": "yes",
+   "3-C4": "yes",
+   "3-C5": "yes",
+   "3-C6": "yes",
+   "4-C1": "yes",
+   "4-C2": "yes",
+   "4-C3": "yes",
+   "4-C4": "yes",
+   "4-C5": "yes",
+   "4-C6": "no",
+   "5-C1": "yes",
+   "5-C2": "yes",
+   "5-C3": "yes",
+   "5-C4": "yes",
+   "5-C5": "yes",
+   "5-C6": "yes",
+   "5-C7": "yes",
+   "5-C8": "unclear",
+   "6-C1": "yes",
+   "6-C2": "yes",
+   "6-C3": "yes",
+   "6-C4": "yes",
+   "6-C5": "yes",
+   "7-C1": "yes",
+   "7-C2": "yes",
+   "8-C1": "yes",
+   "8-C2": "yes",
+   "8-C3": "yes"
+  },
+  "sentences": {
+   "1-S1": "supported",
+   "1-S2": "supported",
+   "1-S3": "not_fact",
+   "1-S4": "not_fact",
+   "1-S5": "not_fact",
+   "2-S1": "supported",
+   "2-S2": "not_fact",
+   "2-S3": "supported",
+   "2-S4": "not_fact",
+   "3-S1": "supported",
+   "3-S2": "supported",
+   "3-S3": "not_fact",
+   "4-S1": "supported",
+   "4-S2": "supported",
+   "4-S3": "supported",
+   "4-S4": "not_fact",
+   "4-S5": "not_fact",
+   "5-S1": "supported",
+   "5-S2": "contradicted",
+   "5-S3": "supported",
+   "5-S4": "not_fact",
+   "6-S1": "supported",
+   "6-S2": "supported",
+   "6-S3": "not_fact",
+   "6-S4": "supported",
+   "7-S1": "supported",
+   "7-S2": "not_fact",
+   "7-S3": "supported",
+   "8-S1": "supported",
+   "8-S2": "supported",
+   "8-S3": "not_fact"
+  },
+  "issues": {
+   "1": "모두 확인",
+   "2": "모두 확인",
+   "3": "모두 확인",
+   "4": "모두 확인",
+   "5": "모순 있음",
+   "6": "모두 확인",
+   "7": "모두 확인",
+   "8": "모두 확인"
+  }
+ },
+ "agreement": {
+  "citations": {
+   "same": 40,
+   "total": 42
+  },
+  "sentences": {
+   "same": 30,
+   "total": 31
+  },
+  "issues": {
+   "same": 7,
+   "total": 8
+  }
+ }
+}

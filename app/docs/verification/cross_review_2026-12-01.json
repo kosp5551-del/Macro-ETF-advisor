@@ -1,0 +1,641 @@
+{
+ "kind": "AI 교차평가 (사람의 검증이 아님)",
+ "rubric": "docs/verification/literature_rubric.md",
+ "raters": {
+  "original": "Opus",
+  "primary": "Fable",
+  "secondary": "Sonnet"
+ },
+ "primary_vs_original": {
+  "articles": 24,
+  "same_relevance": 21,
+  "only_first_relevant": 1,
+  "only_second_relevant": 2,
+  "axes": {
+   "growth": {
+    "compared": 14,
+    "same_direction": 11,
+    "exact": 11,
+    "first_zero": 8
+   },
+   "inflation": {
+    "compared": 14,
+    "same_direction": 13,
+    "exact": 12,
+    "first_zero": 13
+   },
+   "risk": {
+    "compared": 14,
+    "same_direction": 12,
+    "exact": 10,
+    "first_zero": 8
+   }
+  }
+ },
+ "secondary_vs_original": {
+  "articles": 24,
+  "same_relevance": 19,
+  "only_first_relevant": 0,
+  "only_second_relevant": 5,
+  "axes": {
+   "growth": {
+    "compared": 11,
+    "same_direction": 8,
+    "exact": 8,
+    "first_zero": 6
+   },
+   "inflation": {
+    "compared": 11,
+    "same_direction": 9,
+    "exact": 8,
+    "first_zero": 9
+   },
+   "risk": {
+    "compared": 11,
+    "same_direction": 9,
+    "exact": 7,
+    "first_zero": 4
+   }
+  }
+ },
+ "primary_vs_secondary": {
+  "articles": 24,
+  "same_relevance": 20,
+  "only_first_relevant": 4,
+  "only_second_relevant": 0,
+  "axes": {
+   "growth": {
+    "compared": 11,
+    "same_direction": 10,
+    "exact": 10,
+    "first_zero": 5
+   },
+   "inflation": {
+    "compared": 11,
+    "same_direction": 10,
+    "exact": 10,
+    "first_zero": 10
+   },
+   "risk": {
+    "compared": 11,
+    "same_direction": 10,
+    "exact": 10,
+    "first_zero": 5
+   }
+  }
+ },
+ "articles": [
+  {
+   "id": 1,
+   "day": "2026-12-01",
+   "stratum": "모두 0점",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   }
+  },
+  {
+   "id": 2,
+   "day": "2026-11-27",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 3,
+   "day": "2026-11-30",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 4,
+   "day": "2026-12-01",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 5,
+   "day": "2026-11-30",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 1,
+    "risk": -1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": -1
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": -1
+   }
+  },
+  {
+   "id": 6,
+   "day": "2026-11-27",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 7,
+   "day": "2026-11-25",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 8,
+   "day": "2026-11-30",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 9,
+   "day": "2026-12-01",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 1,
+    "risk": -1
+   }
+  },
+  {
+   "id": 10,
+   "day": "2026-11-27",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": 1,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 1,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 1,
+    "inflation": 0,
+    "risk": 0
+   }
+  },
+  {
+   "id": 11,
+   "day": "2026-12-01",
+   "stratum": "위험 점수만 있음",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -1
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 12,
+   "day": "2026-11-25",
+   "stratum": "위험 점수만 있음",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -1
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -1
+   }
+  },
+  {
+   "id": 13,
+   "day": "2026-11-25",
+   "stratum": "모두 0점",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   }
+  },
+  {
+   "id": 14,
+   "day": "2026-11-30",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 15,
+   "day": "2026-11-30",
+   "stratum": "위험 점수만 있음",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 16,
+   "day": "2026-12-01",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 17,
+   "day": "2026-11-30",
+   "stratum": "모두 0점",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 18,
+   "day": "2026-11-25",
+   "stratum": "AI가 제외",
+   "original": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "primary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 19,
+   "day": "2026-12-01",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": 2,
+    "inflation": 0,
+    "risk": 1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 2,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 2,
+    "inflation": 0,
+    "risk": 0
+   }
+  },
+  {
+   "id": 20,
+   "day": "2026-11-27",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": -1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": -1
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": -1
+   }
+  },
+  {
+   "id": 21,
+   "day": "2026-11-27",
+   "stratum": "모두 0점",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 0
+   },
+   "secondary": {
+    "relevant": false,
+    "growth": null,
+    "inflation": null,
+    "risk": null
+   }
+  },
+  {
+   "id": 22,
+   "day": "2026-11-27",
+   "stratum": "위험 점수만 있음",
+   "original": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 1
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": 1
+   }
+  },
+  {
+   "id": 23,
+   "day": "2026-11-25",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 0,
+    "risk": -1
+   },
+   "primary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -2
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": 0,
+    "inflation": 0,
+    "risk": -2
+   }
+  },
+  {
+   "id": 24,
+   "day": "2026-11-25",
+   "stratum": "성장·물가 점수 있음",
+   "original": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 2,
+    "risk": -2
+   },
+   "primary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 1,
+    "risk": -1
+   },
+   "secondary": {
+    "relevant": true,
+    "growth": -1,
+    "inflation": 1,
+    "risk": -1
+   }
+  }
+ ]
+}

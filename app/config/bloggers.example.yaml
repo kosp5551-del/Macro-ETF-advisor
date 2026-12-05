@@ -1,0 +1,7 @@
+# 이웃 추가한 주식 블로거 바로가기 (예시)
+# 사용법: bloggers.yaml 로 복사해서 고친다. 누르면 브라우저로 이동만 한다 (본문을 긁어오지 않는다).
+
+bloggers:
+  - name: 예시 블로거
+    url: https://blog.naver.com/example_id
+    note: 반도체 업황

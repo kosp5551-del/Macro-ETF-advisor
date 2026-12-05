@@ -1,0 +1,51 @@
+[project]
+name = "macro-etf-app"
+version = "0.1.0"
+description = "매크로 지표와 뉴스로 ETF 비중 조정을 제안하는 판단 보조 앱 - 로컬 전용"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "sqlalchemy>=2.0",
+    "apscheduler>=3.10,<4",
+    "pydantic-settings>=2.4",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "pywebview>=6.2.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "scipy>=1.18.1",
+    "openpyxl>=3.1.5",
+]
+
+[project.scripts]
+app = "app.main:run"
+
+# 검은 콘솔 창 없이 앱 창으로 실행 (Windows 에서 GUI 실행 파일로 만들어진다)
+[project.gui-scripts]
+app-desktop = "app.desktop:run"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/app"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

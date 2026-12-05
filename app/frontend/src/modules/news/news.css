@@ -1,0 +1,521 @@
+/* 뉴스 화면 전용. 클래스는 모두 nw- 로 시작해 다른 화면과 겹치지 않게 한다. 색은 셸(app.css)의 변수만 쓴다. */
+
+.nw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.nw-main {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.nw-toolbar,
+.nw-filters,
+.nw-side-head,
+.nw-card-head,
+.nw-card-foot,
+.nw-briefing header,
+.nw-briefing-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.nw-toolbar,
+.nw-side-head,
+.nw-card-head,
+.nw-card-foot {
+  justify-content: space-between;
+}
+
+.nw-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.nw-main button,
+.nw-side button {
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nw-main button:disabled,
+.nw-side button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.nw-main button:focus-visible,
+.nw-side button:focus-visible,
+.nw-layout a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.nw-main .nw-link-btn,
+.nw-side .nw-link-btn {
+  border-color: transparent;
+  background: none;
+  color: var(--accent);
+  padding: 5px 6px;
+}
+
+.nw-tabs {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.nw-tabs button {
+  border: 0;
+  border-radius: 0;
+  padding: 7px 16px;
+}
+
+.nw-tabs button[aria-selected="true"] {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nw-filters {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nw-filters label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nw-layout input,
+.nw-layout select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  min-width: 0;
+}
+
+.nw-layout input[type="checkbox"] {
+  padding: 0;
+}
+
+.nw-list {
+  display: grid;
+  gap: 10px;
+}
+
+.nw-card,
+.nw-panel,
+.nw-briefing,
+.nw-trend,
+.nw-side {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.nw-card.nw-important {
+  border-left: 3px solid var(--bad);
+}
+
+.nw-card.nw-read {
+  opacity: 0.62;
+}
+
+.nw-title {
+  margin: 6px 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.nw-layout a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nw-layout a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.nw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nw-chip {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nw-chip-company {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: transparent;
+}
+
+.nw-chip-industry {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.nw-chip-tag {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nw-chip-alert {
+  color: var(--bad);
+  border-color: var(--bad);
+  font-weight: 600;
+}
+
+.nw-chip-good {
+  color: var(--good);
+  border-color: var(--good);
+  font-weight: 600;
+}
+
+.nw-time {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nw-summary ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.nw-lines li {
+  margin: 2px 0;
+}
+
+.nw-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.nw-split h4 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nw-numbers {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.nw-numbers summary,
+.nw-card-foot summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nw-numbers dl {
+  margin: 6px 0 0;
+  display: grid;
+  gap: 4px;
+}
+
+.nw-numbers dl div {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px;
+}
+
+.nw-numbers dt {
+  font-weight: 600;
+}
+
+.nw-numbers dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.nw-card-foot {
+  margin-top: 8px;
+  align-items: flex-start;
+}
+
+.nw-card-foot details {
+  flex: 1;
+  min-width: 0;
+}
+
+.nw-articles {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.nw-articles li {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.nw-excerpt {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nw-readbox {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nw-muted {
+  color: var(--muted);
+}
+
+.nw-small {
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.nw-error {
+  color: var(--bad);
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+
+/* 아침 브리핑 */
+.nw-briefing {
+  border-color: var(--accent);
+}
+
+.nw-briefing h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.nw-briefing header .nw-link-btn {
+  margin-left: auto;
+}
+
+.nw-briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px 20px;
+  margin-top: 10px;
+}
+
+.nw-briefing-grid h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.nw-briefing-grid ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.nw-briefing-grid li {
+  margin-bottom: 6px;
+}
+
+.nw-briefing-bar {
+  font-size: 13px;
+}
+
+/* 오늘의 흐름: 뜨는 산업 · 실적 서프라이즈·쇼크 */
+.nw-trend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px 24px;
+}
+
+.nw-trend h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.nw-trend-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.nw-trend-list li {
+  overflow-wrap: anywhere;
+}
+
+.nw-main .nw-trend-name {
+  padding: 0;
+  font-weight: 600;
+}
+
+.nw-trend-top {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 날짜 고르기 */
+.nw-daybar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nw-daybar-label {
+  font-size: 15px;
+}
+
+/* 하루치 목록 */
+.nw-day {
+  display: grid;
+  gap: 8px;
+}
+
+.nw-day-head {
+  margin: 6px 0 0;
+  font-size: 15px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 패널 */
+.nw-panel h2,
+.nw-side h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.nw-row-buttons {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.nw-row-buttons button {
+  padding: 3px 8px;
+}
+
+.nw-layout .nw-danger {
+  color: var(--bad);
+}
+
+/* 블로거 패널 */
+.nw-side {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.nw-blogs {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.nw-blog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.nw-blog-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.nw-posts {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 13px;
+}
+
+.nw-posts li {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.nw-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-sm);
+  background: var(--bad);
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.nw-blog-edit {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nw-blog-row {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .nw-layout {
+    grid-template-columns: 1fr;
+  }
+  .nw-side {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nw-split {
+    grid-template-columns: 1fr;
+  }
+}

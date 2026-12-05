@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# 언론사 기사 제목·요약이 담긴 수집 데이터 (개인 연구용, 외부 공유 금지)
+data/news/
+# 비밀 정보 (CLAUDE.md 규칙): 키·토큰·인증 파일은 올리지 않는다
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*
+credentials*
+logs/
