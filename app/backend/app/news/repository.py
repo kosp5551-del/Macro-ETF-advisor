@@ -294,7 +294,49 @@ class NewsRepository:
             res = s.execute(delete(NewsCluster).where(NewsCluster.published_at < before))
             return res.rowcount or 0
 
+    def delete_clusters(self, ids: list[int]) -> int:
+        """묶음과 그 기사들을 지운다."""
+        if not ids:
+            return 0
+        with session_scope() as s:
+            s.execute(delete(NewsArticle).where(NewsArticle.cluster_id.in_(ids)))
+            res = s.execute(delete(NewsCluster).where(NewsCluster.id.in_(ids)))
+            return res.rowcount or 0
+
     # ── 분류 ──────────────────────────────────────────────
+
+    def news_representatives(self) -> list[UnlabeledCluster]:
+        """분류된 뉴스 묶음마다 처음 들어온 기사 하나 (제목·주소·발췌). 분류 규칙을 바꾼 뒤
+        이미 저장된 묶음을 새 규칙으로 다시 볼 때 쓴다. 수집 때와 같은 재료로 본다."""
+        with session_scope() as s:
+            clusters = s.scalars(
+                select(NewsCluster).where(NewsCluster.kind == "news", NewsCluster.section != "")
+            ).all()
+            first: dict[int, NewsArticle] = {}
+            ids = [c.id for c in clusters]
+            if ids:
+                articles = s.scalars(
+                    select(NewsArticle)
+                    .where(NewsArticle.cluster_id.in_(ids))
+                    .order_by(NewsArticle.id)
+                )
+                for a in articles:
+                    first.setdefault(a.cluster_id, a)
+            return [
+                UnlabeledCluster(
+                    c.id,
+                    RawItem(
+                        source="db",
+                        kind="news",
+                        title=first[c.id].title if c.id in first else c.title,
+                        url=first[c.id].url if c.id in first else "",
+                        published_at=c.published_at,
+                        excerpt=first[c.id].excerpt if c.id in first else "",
+                        region=c.region,
+                    ),
+                )
+                for c in clusters
+            ]
 
     def unlabeled(self) -> list[UnlabeledCluster]:
         """분류 열(section)이 비어 있는 묶음. 예전 버전이 만든 것이다."""

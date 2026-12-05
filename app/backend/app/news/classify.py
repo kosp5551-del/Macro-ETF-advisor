@@ -4,10 +4,12 @@
 요약(LLM)이 끝난 묶음은 summary.SummaryFormat 이 검증한 판정으로 일부를 고친다.
 """
 
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 from app.news.collectors import RawItem
+from app.news.relevance import OffTopicRules
 from app.news.textutil import count_hits, guess_tag, match_names
 
 MACRO = "macro"
@@ -26,7 +28,9 @@ MACRO_TOPICS: dict[str, list[str]] = {
     "통화정책": [
         "기준금리", "금통위", "통화정책", "한국은행", "^한은", "연준", "파월", "FOMC", "ECB",
         "BOJ", "일본은행", "Federal Reserve", "Federal Open Market Committee", "Fed", "Powell",
-        "rate cut", "rate hike", "monetary policy", "discount rate",
+        "rate cut", "rate hike", "monetary policy", "discount rate", "Bank of Korea", "BOK",
+        "central bank", "benchmark rate", "benchmark rates", "raises rate", "cuts rate",
+        "interest rate", "interest rates",
     ],
     "금리·채권": [
         "금리", "국채", "국고채", "채권", "회사채", "Treasury yields", "Treasury yield",
@@ -43,7 +47,8 @@ MACRO_TOPICS: dict[str, list[str]] = {
         "jobless claims", "labor market",
     ],
     "성장·경기": [
-        "GDP", "성장률", "경기 침체", "경기침체", "경기 둔화", "경기둔화", "경기 회복", "경기 부양",
+        "GDP", "성장률", "성장전망", "성장 전망", "growth forecast", "경기 침체", "경기침체",
+        "경기 둔화", "경기둔화", "경기 회복", "경기 부양",
         "경기부양", "소매판매", "소비심리", "민간소비", "산업생산", "PMI", "recession",
         "economic growth", "retail sales", "consumer spending", "economy",
     ],
@@ -59,7 +64,8 @@ MACRO_TOPICS: dict[str, list[str]] = {
     ],
     "부동산": [
         "부동산", "집값", "아파트", "주택시장", "주택 시장", "전셋값", "전세가",
-        "전세 시장", "housing market", "home prices", "mortgage rates", "home sales",
+        "전세 시장", "분양가", "미분양", "일반분양", "분상제", "청약", "공공주택", "공공임대",
+        "housing market", "home prices", "mortgage rates", "home sales",
     ],
     "증시": [
         "코스피", "코스닥", "증시", "뉴욕증시", "나스닥", "다우지수", "다우존스", "S&P 500",
@@ -104,12 +110,13 @@ INDUSTRIES: dict[str, list[str]] = {
     "AI·소프트웨어": [
         "AI", "인공지능", "클라우드", "데이터센터", "소프트웨어", "플랫폼", "네이버", "카카오",
         "OpenAI", "Microsoft", "Google", "Alphabet", "Meta", "software", "cloud", "data center",
+        "구글", "애플", "오픈AI", "앤트로픽", "마이크로소프트", "아마존",
     ],
     "게임·엔터": ["게임", "엔터", "K팝", "웹툰", "콘텐츠", "video game", "streaming", "Netflix"],
     "금융": [
         "시중은행", "은행권", "은행주", "인터넷은행", "증권사", "증권주", "보험사", "보험주",
         "카드사", "금융지주", "퇴직연금", "가상자산", "비트코인", "bank", "banks", "insurer",
-        "crypto", "bitcoin", "JPMorgan",
+        "crypto", "bitcoin", "JPMorgan", "스테이블코인", "stablecoin",
     ],
     "건설": ["건설사", "건설업", "분양", "시공", "재건축", "재개발", "homebuilder", "construction"],
     "에너지·원전": [
@@ -127,12 +134,47 @@ INDUSTRIES: dict[str, list[str]] = {
     "로봇": ["로봇", "휴머노이드", "robot", "robots", "robotics", "humanoid"],
 }
 
+# 산업 낱말 중 경제 밖에서도 흔히 쓰이는 말. 이런 말로만 산업이 잡힌 기사는 글에 경제 낱말
+# (ECONOMY_CONTEXT)이 함께 있어야 기업 기사로 본다. 산업 이름표는 그대로 붙는다.
+# (2026-11-26~27 실제 기사: "토익도 AI 커닝 방지 대책", "김가연 … 게임부부", "남극 탐사 휴머노이드",
+#  "[인사] 농림축산식품부" 가 이 말 하나로 기업 기사가 됐다. 반대로 "AI 투자 220조",
+#  "KT클라우드 안산 AI 데이터센터" 는 경제 기사라서 남겨야 한다.)
+WEAK_INDUSTRY_WORDS = frozenset({
+    "AI", "인공지능", "소프트웨어", "플랫폼", "software", "게임", "엔터", "K팝", "웹툰", "콘텐츠",
+    "video game", "streaming", "우주", "위성", "발사체", "satellite", "rocket", "로봇",
+    "휴머노이드", "robot", "robots", "robotics", "humanoid", "식품", "화학", "미사일", "전투기",
+    "defense", "태양광", "풍력", "수소", "solar", "물류", "택배", "뷰티", "화장품", "EV",
+    "utility", "utilities", "bank", "banks", "construction",
+})
+STRONG_INDUSTRIES: dict[str, list[str]] = {
+    name: [k for k in words if k not in WEAK_INDUSTRY_WORDS] for name, words in INDUSTRIES.items()
+}
+# 흔한 산업 낱말과 함께 있으면 경제 기사로 보는 말 (돈·시장·기업 활동)
+ECONOMY_CONTEXT = (
+    "투자", "시장", "주가", "주식", "증시", "株", "매출", "영업이익", "영업익", "이익", "순익",
+    "실적", "수익", "수출", "수입", "가격", "억원", "조원", "억달러", "달러", "펀드", "상장",
+    "공모", "기업", "업계", "업체", "산업", "사업", "출시", "계약", "수주", "인수", "합병", "지분",
+    "과징금", "관세", "공급", "수요", "생산", "점유율", "목표가", "강세", "약세", "급등", "급락",
+    "폭락", "반등", "판매", "유치", "규제", "세액공제", "보조금", "구조조정", "협상", "기술주",
+    "테마", "종목", "특징주", "매도", "매수", "거품", "버블", "invest", "investment", "market",
+    "stock", "stocks", "shares", "revenue", "sales", "price", "prices", "billion", "million",
+    "deal", "IPO", "profit", "business",
+)  # fmt: skip
+# "220조 쏟아붓는다", "1천억 규모" 처럼 숫자에 붙은 큰 금액 단위도 경제 낱말로 본다
+_BIG_MONEY = re.compile(r"\d[\d,.]*\s*[천백]?\s*(조|억)")
+# 사건·사고 제목. 제목에 회사나 거시 주제가 함께 없으면 경제 기사로 보지 않는다
+# ("인천 공장 화재 현장서 시신 발견" 은 "공장" 하나로 기업 기사가 됐었다).
+ACCIDENT_WORDS = (
+    "화재", "불길", "시신", "숨져", "숨진", "사망", "부상자", "실종", "살인", "폭행", "성폭행",
+    "체포", "구속영장", "음주운전", "교통사고", "흉기",  # "추락" 은 주가에도 써서 넣지 않는다
+)
+
 # 특정 회사 이야기임을 알려 주는 말
 COMPANY_WORDS = (
-    "실적", "영업이익", "매출", "순이익", "수주", "공급계약", "인수", "매각", "합병", "M&A",
-    "출시", "신제품", "공장", "CEO", "대표이사", "회장", "주가", "상장", "IPO", "자사주", "배당",
-    "취득", "지분", "MOU", "업무협약", "출자", "earnings", "revenue", "shares", "acquisition",
-    "acquire", "merger", "launch", "buyback", "dividend", "stake", "rating",
+    "실적", "영업이익", "영업익", "매출", "순이익", "수주", "공급계약", "인수", "매각", "합병",
+    "M&A", "출시", "신제품", "공장", "CEO", "대표이사", "회장", "주가", "상장", "IPO", "자사주",
+    "배당", "취득", "지분", "MOU", "업무협약", "출자", "earnings", "revenue", "shares",
+    "acquisition", "acquire", "merger", "launch", "buyback", "dividend", "stake", "rating",
 )
 
 # 회사 실적 기사임을 알려 주는 말 (서프라이즈·쇼크 판정은 이 말이 있을 때만 한다)
@@ -261,10 +303,15 @@ class CompanyNames:
 class NewsClassifier:
     """기사 제목·발췌로 거시/기업 구분과 주제·산업·회사·실적 신호를 붙인다."""
 
-    def __init__(self, companies: CompanyNames | None = None) -> None:
+    def __init__(
+        self, companies: CompanyNames | None = None, off_topic: OffTopicRules | None = None
+    ) -> None:
         self.companies = companies or CompanyNames()
+        self.off_topic = off_topic or OffTopicRules()
 
     def label(self, item: RawItem) -> Labels:
+        if item.kind == "news" and self.off_topic.reason(item.url, item.title):
+            return Labels()  # 스포츠·연예·사진·인사 등: 거시도 기업도 아님
         text = f"{item.title} {item.excerpt}"
         title_companies = list(dict.fromkeys([*item.companies, *self.companies.find(item.title)]))
         companies = list(dict.fromkeys([*title_companies, *self.companies.find(item.excerpt)]))
@@ -284,20 +331,38 @@ class NewsClassifier:
                 labels,
                 title_companies=len(title_companies),
                 title_macros=len(match_names(item.title, MACRO_TOPICS)),
+                strong_industry=bool(match_names(text, STRONG_INDUSTRIES))
+                or bool(labels.industries and self.economy_context(text)),
             )
         return labels
 
     @staticmethod
+    def economy_context(text: str) -> bool:
+        """돈·시장·기업 활동을 말하는 글인지 (흔한 산업 낱말만 잡힌 기사를 살릴지 정한다)."""
+        return bool(count_hits(text, ECONOMY_CONTEXT) or _BIG_MONEY.search(text))
+
+    @staticmethod
     def section(
-        title: str, excerpt: str, labels: Labels, *, title_companies: int, title_macros: int
+        title: str,
+        excerpt: str,
+        labels: Labels,
+        *,
+        title_companies: int,
+        title_macros: int,
+        strong_industry: bool | None = None,
     ) -> str:
         """회사·실적 신호와 거시 신호 중 센 쪽. 제목에 나온 신호를 발췌보다 무겁게 친다.
 
-        둘 다 없으면 산업 이야기는 기업, 나머지는 "" (거시도 기업도 아님).
+        둘 다 없으면 "" (거시도 기업도 아님). 산업은 흔한 낱말("AI", "게임") 하나로만 잡힌 것은
+        신호로 치지 않는다. 사건·사고 제목은 제목에 회사·거시 주제가 없으면 "" 이다.
         """
+        if strong_industry is None:
+            strong_industry = bool(labels.industries)
+        if title_companies == 0 and title_macros == 0 and count_hits(title, ACCIDENT_WORDS):
+            return ""
         company = 3 * title_companies + (len(labels.companies) - title_companies)
         company += 2 * count_hits(title, COMPANY_WORDS) + count_hits(excerpt, COMPANY_WORDS)
-        company += (3 if labels.earnings else 0) + (1 if labels.industries else 0)
+        company += (3 if labels.earnings else 0) + (1 if strong_industry else 0)
         macro = 3 * title_macros + (len(labels.macros) - title_macros)
         if company == 0 and macro == 0:
             return ""

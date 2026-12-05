@@ -16,6 +16,7 @@ from app.news.classify import (
 from app.news.clustering import StoryClusterer, StoryGroup
 from app.news.collectors import RawItem
 from app.news.picker import DailyPicker, PickCandidate
+from app.news.relevance import OffTopicRules
 from app.news.schemas import ArticleView, ClusterView
 from app.news.summary import ParsedSummary, SourceArticle, SummaryFormat
 from app.news.tests.support import NOW
@@ -145,6 +146,51 @@ def test_classifier_english_and_industries():
     # "S&P" 신용평가사 이름은 증시 주제가 아니다
     rating = CLASSIFIER.label(item("S&P warns Nvidia credit rating could be cut", region="US"))
     assert rating.section == COMPANY and rating.macros == []
+
+
+def test_off_topic_rules_use_url_section_and_title_prefix():
+    rules = OffTopicRules()
+    # 실제로 모인 기사 주소 (2026-11-26~27)
+    assert rules.reason("https://www.yna.co.kr/view/AKR20261126192900007", "강원 3-2 키치")
+    assert rules.reason("https://www.mk.co.kr/news/sports/12219000", "류현진 복귀")
+    assert rules.reason("https://www.mt.co.kr/sports/2026/11/26/2026112613151369658", "골")
+    assert rules.reason("https://biz.chosun.com/sports/sports_photo/2026/11/27/X/", "환호")
+    # 사회 섹션은 통째로 거르지 않는다 (회장 재판·주가조작 기사가 있다)
+    assert not rules.reason("https://www.mk.co.kr/news/society/12218976", "구본현 주가조작 기소")
+    assert not rules.reason("https://www.yna.co.kr/view/AKR20261126077400002", "한은 금리 인상")
+    # 제목 머리말과 경기 결과
+    assert rules.reason("https://example.com/1", "[인사]삼성증권")
+    assert rules.reason("https://example.com/2", "[부고] 김익환(전 기아자동차 부회장)씨 모친상")
+    assert rules.reason("https://example.com/3", "[사진]치어리더 임혜진,'미소가 아름다워'")
+    assert rules.reason("https://example.com/4", "[여자농구 용인전적] 삼성생명 74-64 신한은행")
+    assert not rules.reason("https://example.com/5", "[단독] 삼성전자 HBM4 공급")
+    assert not rules.reason("https://example.com/6", "[속보] 한은, 기준금리 인상")
+
+
+def test_classifier_drops_non_economic_news():
+    def section(title, url="https://example.com/x"):
+        return CLASSIFIER.label(
+            RawItem(source="t", kind="news", title=title, url=url, published_at=NOW)
+        ).section
+
+    # 흔한 산업 낱말("AI", "로봇") 하나로는 기업 기사가 아니다
+    assert section("토익도 AI 커닝 방지 대책…'안경 바꿔치기' 못 하게") == ""
+    assert section("남극 200㎞ 누비며 장비 설치까지…극한지 휴머노이드 개발 착수") == ""
+    # 돈·시장 이야기가 함께 있으면 기업 기사다
+    assert section('[단독] "AI 호황은 이제 시작" 잭팟 예고…220조 쏟아붓는다') == COMPANY
+    assert section("폭락장서 역주행한 화장품주…내년 초 본격 반등") == COMPANY
+    # 흔하지 않은 산업 낱말은 그것만으로 기업 기사다
+    assert section("이틀 만에 15% '뚝'…마이크론 덮친 메모리 가격 정점론") == COMPANY
+    # 사건·사고는 제목에 회사·거시 주제가 없으면 거른다
+    assert section('"불 났어요" 전화 후 연락 두절…인천 공장 화재 현장서 시신 발견') == ""
+    assert section("삼성전자 공장 화재로 HBM 생산 차질") == COMPANY
+    # "추락" 은 주가에도 쓴다
+    assert section("반도체에 가려진 조방원 추락…조선 반토막, 방산·원전 휘청") == COMPANY
+    # 영문 거시 표현
+    assert section("BOK raises rate to 3.25% as chip boom lifts growth outlook") == MACRO
+    # 주소의 섹션이 스포츠면 회사 이름(구단)이 나와도 거른다
+    sports = "https://www.yna.co.kr/view/AKR20261126192900007"
+    assert section("삼성전자 구단, 3연승", url=sports) == ""
 
 
 def test_earnings_signal():

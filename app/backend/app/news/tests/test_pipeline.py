@@ -11,13 +11,14 @@ from sqlalchemy import text
 from app.core.db import get_engine
 from app.core.llm import LLMResult
 from app.news.blogs import BlogWatcher
-from app.news.classify import COMPANY, MACRO
+from app.news.classify import COMPANY, MACRO, Labels
+from app.news.collectors import RawItem
 from app.news.collectors.dart import LIST_URL, DartClient
 from app.news.collectors.rss import FeedClient
 from app.news.collectors.sec import SecEdgarClient
 from app.news.repository import NewsRepository, SchemaUpgrader
 from app.news.schemas import ClusterQuery
-from app.news.service import NewsService
+from app.news.service import OFF_TOPIC_KEY, NewsService
 from app.news.sources import SourceCollector
 from app.news.summarizer import ClusterSummarizer
 from app.news.tests.support import (
@@ -258,6 +259,32 @@ def test_reading_a_pick_refills_the_day(setup):
     service.mark_read([gone.id], False)
     assert gone.id in [c.id for c in service.clusters(day_query("macro"))]
     assert len(service.clusters(day_query("macro"))) == 3
+
+
+def test_old_off_topic_clusters_are_dropped_once(setup):
+    # 예전 규칙으로 저장된 스포츠 기사(구단 이름이 회사 이름)를 새 규칙으로 한 번 지운다
+    make, _llm, _sent = setup
+    service = make()
+    service.collect()
+    before = service.clusters(day_query("company", picked_only=False, limit=500))
+    sports = RawItem(
+        source="rss:연합뉴스 사이트맵3",
+        kind="news",
+        title="삼성전자 구단, 3연승 신바람",
+        url="https://www.yna.co.kr/view/AKR20261126192900007",
+        published_at=NOW,
+        publisher="연합뉴스",
+    )
+    repo = NewsRepository()
+    cid = repo.create_cluster(sports, Labels(section=COMPANY, companies=["삼성전자"]))
+    repo.add_article(cid, sports, Labels(section=COMPANY))
+    service.lookups.put(OFF_TOPIC_KEY, {"version": "예전 규칙"})
+
+    assert service.drop_off_topic_once(service.classifier()) == 1
+    after = service.clusters(day_query("company", picked_only=False, limit=500))
+    assert cid not in [c.id for c in after]
+    assert {c.id for c in after} == {c.id for c in before}  # 경제 기사는 그대로
+    assert service.drop_off_topic_once(service.classifier()) == 0  # 한 번만 한다
 
 
 def test_read_marks_and_date_filter(setup):

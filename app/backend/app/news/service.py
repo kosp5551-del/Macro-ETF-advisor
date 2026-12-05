@@ -23,6 +23,7 @@ from app.news.ingest import ClusterIngestor
 from app.news.picker import DailyPicker
 from app.news.repository import (
     BriefingRepository,
+    LookupRepository,
     NewsRepository,
     SchemaUpgrader,
     SourceStateRepository,
@@ -48,6 +49,10 @@ log = get_logger(__name__)
 KST = ZoneInfo("Asia/Seoul")
 TREND_PREVIOUS_DAYS = 3
 REPICK_DAYS = 3  # 오늘과 그 앞 3일을 매번 다시 고른다 (사이트맵이 담는 기간)
+# 경제와 관계없는 기사를 거르는 규칙(relevance.py, classify.py)을 바꾸면 이 값을 바꾼다.
+# 그러면 다음 수집 때 한 번, 이미 저장된 묶음도 새 규칙으로 걸러 지운다.
+OFF_TOPIC_RULES_VERSION = "2026-12-06"
+OFF_TOPIC_KEY = "off_topic_rules_version"
 
 
 def _kst_midnight_utc(day: date) -> datetime:
@@ -81,6 +86,7 @@ class NewsService(ModuleService):
         states: SourceStateRepository | None = None,
         usage: UsageRepository | None = None,
         upgrader: SchemaUpgrader | None = None,
+        lookups: LookupRepository | None = None,
         send: Callable[[str], None] | None = None,
         clock: Callable[[], datetime] = utcnow,
     ) -> None:
@@ -98,6 +104,7 @@ class NewsService(ModuleService):
         self.trend_analyzer = trend_analyzer or TrendAnalyzer()
         self.briefings = briefings or BriefingRepository()
         self.upgrader = upgrader or SchemaUpgrader()
+        self.lookups = lookups or LookupRepository()
         self.clock = clock
         self._lock = threading.Lock()
         self._pick_lock = threading.Lock()
@@ -139,6 +146,7 @@ class NewsService(ModuleService):
         settings, now = self.settings, self.clock()
         classifier = self.classifier()
         self.relabel_old_clusters(classifier)
+        self.drop_off_topic_once(classifier)
         items = []
         if filings:
             items += self.collector.filings(settings, now)
@@ -206,6 +214,32 @@ class NewsService(ModuleService):
         if labeled:
             log.info("예전 묶음 %d개를 분류했습니다", labeled)
         return labeled
+
+    def drop_off_topic_once(self, classifier: NewsClassifier) -> int:
+        """거르는 규칙이 바뀐 뒤 처음 수집할 때 한 번: 이미 저장된 뉴스 묶음 중 새 규칙이
+        거시도 기업도 아니라고 보는 것(스포츠·연예·사건사고 등)을 지운다.
+
+        새로 모으는 기사는 수집 때 걸러지고, 이전 규칙으로 들어온 것만 남아 있어서다.
+        상장사 이름표가 없으면 회사 기사를 잘못 지울 수 있어 건너뛰고 다음 수집 때 한다.
+        """
+        done = self.lookups.get(OFF_TOPIC_KEY, timedelta(days=3650))
+        if (done or {}).get("version") == OFF_TOPIC_RULES_VERSION:
+            return 0
+        if self.collector.dart.enabled and not len(classifier.companies):
+            return 0
+        ids = [
+            row.cluster_id
+            for row in self.repo.news_representatives()
+            if not classifier.label(row.item).section
+        ]
+        dropped = self.repo.delete_clusters(ids)
+        self.lookups.put(OFF_TOPIC_KEY, {"version": OFF_TOPIC_RULES_VERSION, "dropped": dropped})
+        log.info(
+            "경제와 관계없는 뉴스 묶음 %d개를 지웠습니다 (규칙 %s)",
+            dropped,
+            OFF_TOPIC_RULES_VERSION,
+        )
+        return dropped
 
     def collect_in_background(self) -> CollectResult:
         """화면의 "지금 수집" 버튼. 요약까지 몇 분 걸릴 수 있어 바로 돌려준다."""
